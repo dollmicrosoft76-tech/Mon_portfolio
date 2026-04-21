@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased transition-colors duration-300 dark:bg-ink dark:text-slate-100;
+  }
+
+  * {
+    @apply border-slate-200 dark:border-white/10;
+  }
+
+  ::selection {
+    @apply bg-primary text-white;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface-card {
+    @apply bg-white/80 shadow-soft backdrop-blur-sm dark:bg-white/5 dark:shadow-ambient;
+  }
+
+  .surface-panel {
+    @apply bg-white/70 dark:bg-white/[0.03];
+  }
+
+  .section-spacing {
+    @apply py-20 md:py-28;
+  }
+
+  .heading-xl {
+    @apply font-display text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white md:text-6xl;
+  }
+
+  .heading-lg {
+    @apply font-display text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white md:text-5xl;
+  }
+
+  .text-muted {
+    @apply text-slate-600 dark:text-slate-300/80;
+  }
+
+  .glass {
+    @apply border border-white/60 bg-white/65 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/40;
+  }
+
+  .reveal {
+    @apply translate-y-6 opacity-0 transition-all duration-700 ease-out;
+  }
+
+  .reveal-visible {
+    @apply translate-y-0 opacity-100;
+  }
+}
